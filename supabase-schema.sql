@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS public.members (
   nid TEXT,
   membership_type TEXT DEFAULT 'general',
   nominee_name TEXT,
-  nominee_relation TEXT,
+  nominee_relation TEXT, whatsapp TEXT, nominee_phone TEXT,
   avatar_data_url TEXT,
   signature_text TEXT,
   accepted_rules BOOLEAN DEFAULT FALSE,
@@ -228,7 +228,7 @@ ALTER TABLE public.polls DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.settings DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.society_state DISABLE ROW LEVEL SECURITY;
 
-GRANT ALL ON TABLE
+ALTER TABLE public.members ADD COLUMN IF NOT EXISTS whatsapp TEXT; ALTER TABLE public.members ADD COLUMN IF NOT EXISTS nominee_phone TEXT; GRANT ALL ON TABLE
   public.admins,
   public.members,
   public.payments,
