@@ -13,7 +13,7 @@ function loadPdfLibs() {
 
 function loadXlsxLib() {
   if (!xlsxLibPromise) {
-    xlsxLibPromise = import('xlsx');
+    xlsxLibPromise = import('xlsx').catch((e) => { xlsxLibPromise = null; throw e; });
   }
   return xlsxLibPromise;
 }
@@ -287,5 +287,5 @@ export async function exportExcelWorkbook(
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Income_Expense');
   }
 
-  XLSX.writeFile(wb, `HNS_${scope}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  XLSX.writeFile(wb, `HNS_${scope}_${new Date().toISOString().slice(0, 10)}.xlsx`); closeReservedPdfWindow(reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
