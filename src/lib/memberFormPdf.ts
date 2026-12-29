@@ -52,35 +52,28 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1240, 1754);
   ctx.strokeStyle = '#0B6B3A'; ctx.lineWidth = 4;
   roundRect(ctx, 28, 28, 1184, 1698, 26); ctx.stroke();
-  ctx.strokeStyle = '#F5C518'; ctx.lineWidth = 2;
+  ctx.strokeStyle = '#BBE3C6'; ctx.lineWidth = 2;
   roundRect(ctx, 40, 40, 1160, 1674, 20); ctx.stroke();
 
-  // Faint watermark logo
-  if (logo) {
-    ctx.save(); ctx.globalAlpha = 0.055;
-    ctx.drawImage(logo, 330, 620, 580, 580);
-    ctx.restore();
-  }
-
-  // Green-blue header
+  // Green header
   const header = ctx.createLinearGradient(40, 40, 1200, 250);
-  header.addColorStop(0, '#052E16');
+  header.addColorStop(0, '#0B7A3E');
   header.addColorStop(0.45, '#0B7A3E');
-  header.addColorStop(1, '#0B3B8E');
+  header.addColorStop(1, '#0B7A3E');
   ctx.save();
   roundRect(ctx, 40, 40, 1160, 215, 20); ctx.clip();
   ctx.fillStyle = header; ctx.fillRect(40, 40, 1160, 215);
-  ctx.fillStyle = 'rgba(255,255,255,0.10)';
+  ctx.fillStyle = 'rgba(255,255,255,0)';
   ctx.beginPath(); ctx.arc(1120, 30, 190, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(1010, 270, 150, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
-  ctx.fillStyle = '#F5C518'; ctx.fillRect(40, 255, 1160, 8);
+  ctx.fillStyle = '#BBE3C6'; ctx.fillRect(40, 255, 1160, 8);
 
   // Logo in a white/gold circle
   ctx.save();
   ctx.beginPath(); ctx.arc(150, 148, 78, 0, Math.PI * 2);
   ctx.fillStyle = '#ffffff'; ctx.fill();
-  ctx.lineWidth = 5; ctx.strokeStyle = '#F5C518'; ctx.stroke();
+  ctx.lineWidth = 5; ctx.strokeStyle = '#BBE3C6'; ctx.stroke();
   ctx.clip();
   if (logo) ctx.drawImage(logo, 76, 74, 148, 148);
   else {
@@ -92,16 +85,16 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 54px ' + FONT;
   ctx.fillText('হ্যালো নোয়াখালী সঞ্চয় ও বিনিয়োগ সমিতি', 690, 118);
-  ctx.font = '600 27px ' + FONT; ctx.fillStyle = '#D9F99D';
+  ctx.font = '600 27px ' + FONT; ctx.fillStyle = '#E7F6EC';
   ctx.fillText('Hello Noakhali Savings and Investment Society', 690, 162);
-  ctx.font = '26px ' + FONT; ctx.fillStyle = '#E0F2FE';
+  ctx.font = '26px ' + FONT; ctx.fillStyle = '#E7F6EC';
   ctx.fillText('“একতায় সঞ্চয়, একতায় উন্নয়ন”', 690, 205);
 
   // Title pill
   const pill = ctx.createLinearGradient(320, 285, 920, 345);
-  pill.addColorStop(0, '#0B7A3E'); pill.addColorStop(1, '#0B3B8E');
+  pill.addColorStop(0, '#0B7A3E'); pill.addColorStop(1, '#0B7A3E');
   ctx.fillStyle = pill; roundRect(ctx, 310, 283, 620, 62, 31); ctx.fill();
-  ctx.strokeStyle = '#F5C518'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = '#BBE3C6'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = '#ffffff'; ctx.font = 'bold 34px ' + FONT;
   ctx.fillText('সদস্য নিবন্ধন ফরম  •  Member Registration Form', 620, 326);
 
@@ -114,9 +107,9 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   ctx.strokeStyle = '#86D3A3'; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = '#064E2B'; ctx.font = 'bold 28px ' + FONT;
   ctx.fillText('সদস্য আইডি: ' + (member.memberId || '—'), 95, 404);
-  ctx.fillStyle = '#FFF7DB'; roundRect(ctx, 520, 368, 430, 54, 14); ctx.fill();
-  ctx.strokeStyle = '#F5C518'; ctx.stroke();
-  ctx.fillStyle = '#7A5200'; ctx.font = 'bold 25px ' + FONT;
+  ctx.fillStyle = '#EEF9F1'; roundRect(ctx, 520, 368, 430, 54, 14); ctx.fill();
+  ctx.strokeStyle = '#BBE3C6'; ctx.stroke();
+  ctx.fillStyle = '#064E2B'; ctx.font = 'bold 25px ' + FONT;
   ctx.fillText('অবস্থা: ' + statusBn, 545, 403);
 
   // Photo box
@@ -171,7 +164,7 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   const tableX = 70; const tableW = 1100; const labelW = 430;
   for (const [title, rows] of sections) {
     const bar = ctx.createLinearGradient(tableX, y, tableX + tableW, y);
-    bar.addColorStop(0, '#0B7A3E'); bar.addColorStop(1, '#0B3B8E');
+    bar.addColorStop(0, '#0B7A3E'); bar.addColorStop(1, '#0B7A3E');
     ctx.fillStyle = bar; roundRect(ctx, tableX, y, tableW, 44, 10); ctx.fill();
     ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 27px ' + FONT;
@@ -198,16 +191,16 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   }
 
   // Declaration
-  ctx.fillStyle = '#FFFBEB'; roundRect(ctx, 70, y, 1100, 58, 12); ctx.fill();
-  ctx.strokeStyle = '#F5C518'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.textAlign = 'center'; ctx.fillStyle = '#713F12';
+  ctx.fillStyle = '#F2FBF5'; roundRect(ctx, 70, y, 1100, 58, 12); ctx.fill();
+  ctx.strokeStyle = '#BBE3C6'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#064E2B';
   ctx.font = '600 23px ' + FONT;
   ctx.fillText('আমি ঘোষণা করছি যে উপরের তথ্য সঠিক এবং সমিতির শর্তাবলী মেনে চলতে সম্মত আছি।', 620, y + 38);
   y += 86;
 
   // Footer
   const footer = ctx.createLinearGradient(40, 1660, 1200, 1714);
-  footer.addColorStop(0, '#052E16'); footer.addColorStop(0.5, '#0B7A3E'); footer.addColorStop(1, '#0B3B8E');
+  footer.addColorStop(0, '#0B7A3E'); footer.addColorStop(0.5, '#0B7A3E'); footer.addColorStop(1, '#0B7A3E');
   ctx.save(); roundRect(ctx, 40, 1662, 1160, 52, 14); ctx.clip();
   ctx.fillStyle = footer; ctx.fillRect(40, 1662, 1160, 52); ctx.restore();
   ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
