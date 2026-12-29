@@ -165,7 +165,7 @@ function isMissingColumnError(error: { message?: string; code?: string } | null 
   return error.code === 'PGRST204' || Boolean(error.message?.includes('Could not find'));
 }
 
-async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
+async function performSupabaseSync(db: SocietyDatabase): Promise<void> { // DATA PRESERVATION: a fresh/empty local state (new deploy, cold /tmp, failed hydration) must never overwrite Supabase. Only sync once real records exist locally. if (db.members.length === 0 && db.payments.length === 0) { console.warn('Supabase sync skipped: local state is empty, preserving remote data.'); return; }
   try {
     let anyCoreTableReady = false;
     let firstWriteError: string | null = null;
@@ -311,7 +311,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.members > 0) {
+    } else if (false && lastSyncedCounts.members > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('members').delete().neq('id', '__never__');
@@ -351,7 +351,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.payments > 0) {
+    } else if (false && lastSyncedCounts.payments > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('payments').delete().neq('id', '__never__');
@@ -387,7 +387,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.withdrawals > 0) {
+    } else if (false && lastSyncedCounts.withdrawals > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('withdrawals').delete().neq('id', '__never__');
@@ -419,7 +419,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.fines > 0) {
+    } else if (false && lastSyncedCounts.fines > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('fines').delete().neq('id', '__never__');
@@ -451,7 +451,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.ledger > 0) {
+    } else if (false && lastSyncedCounts.ledger > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('ledger').delete().neq('id', '__never__');
@@ -487,7 +487,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.investments > 0) {
+    } else if (false && lastSyncedCounts.investments > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('investments').delete().neq('id', '__never__');
@@ -522,7 +522,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.meetings > 0) {
+    } else if (false && lastSyncedCounts.meetings > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('meetings').delete().neq('id', '__never__');
@@ -553,7 +553,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.polls > 0) {
+    } else if (false && lastSyncedCounts.polls > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('polls').delete().neq('id', '__never__');
@@ -617,7 +617,7 @@ export async function initDbFromSupabase(): Promise<void> {
       .maybeSingle();
 
     const timeoutPromise = new Promise<{ data: null; error: { message: string; code?: string } }>((resolve) =>
-      setTimeout(() => resolve({ data: null, error: { message: 'Supabase init timeout' } }), 1500)
+      setTimeout(() => resolve({ data: null, error: { message: 'Supabase init timeout' } }), 8000)
     );
 
     const { data, error } = await Promise.race([queryPromise, timeoutPromise]);
@@ -625,7 +625,7 @@ export async function initDbFromSupabase(): Promise<void> {
     if (!error) {
       supabaseSchemaReady = true;
       const remote = data?.data as SocietyDatabase | undefined;
-      if (remote && Array.isArray(remote.admins) && Array.isArray(remote.members)) {
+      if (remote && Array.isArray(remote.admins) && Array.isArray(remote.members) && (remote.members.length > 0 || local.members.length === 0)) {
         const normalized = normalizeLoadedDb(remote); normalized.deletedMemberIds = Array.from(new Set([...(normalized.deletedMemberIds || []), ...(local.deletedMemberIds || [])])); normalized.members = normalized.members.filter((m) => !normalized.deletedMemberIds!.includes(m.id)); for (const lm of local.members) { if (!normalized.deletedMemberIds.includes(lm.id) && !normalized.members.some((m) => m.id === lm.id)) normalized.members.push(lm); } normalized.nextMemberSeq = Math.max(normalized.nextMemberSeq, local.nextMemberSeq);
         writeLocalDb(normalized);
         recordSyncedCounts(normalized);
@@ -644,7 +644,7 @@ export async function initDbFromSupabase(): Promise<void> {
       supabaseServer.from('meetings').select('*'),
       supabaseServer.from('polls').select('*'),
     ]);
-    const tableTimeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500));
+    const tableTimeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000));
     const tableResults = await Promise.race([tableCheckPromise, tableTimeout]);
     if (!tableResults) return;
 
