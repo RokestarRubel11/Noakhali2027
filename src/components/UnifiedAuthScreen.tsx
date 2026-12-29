@@ -180,14 +180,14 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
             ? 'জিমেইল (Gmail) *'
             : 'Gmail Address *'
           : lang === 'bn'
-          ? 'জিমেইল / সদস্য আইডি / মোবাইল নম্বর'
+          ? 'মোবাইল নম্বর / জিমেইল / সদস্য আইডি'
           : t('identifierLabel')
       }
       identifierPlaceholder={
         authMode === 'create'
           ? 'yourname@gmail.com'
           : lang === 'bn'
-          ? 'জিমেইল অথবা সদস্য আইডি লিখুন'
+          ? 'মোবাইল নম্বর লিখুন (অথবা জিমেইল)'
           : '01XXXXXXXXX / yourname@gmail.com / HNS-0001'
       }
       passwordMinLength={6}
