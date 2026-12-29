@@ -260,9 +260,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
               permanent_address: m.permanentAddress || '',
               occupation: m.occupation || '',
               nid: m.nid || '',
-              membership_type: m.membershipType || 'general',
-              nominee_name: m.nomineeName || '',
-              nominee_relation: m.nomineeRelation || '',
+              membership_type: m.membershipType || 'general', nominee_name: m.nomineeName || '', nominee_relation: m.nomineeRelation || '', whatsapp: m.whatsapp || '', nominee_phone: m.nomineePhone || '',
               avatar_data_url: m.avatarDataUrl || '',
               signature_text: m.signatureText || '',
               accepted_rules: Boolean(m.acceptedRules),
@@ -313,7 +311,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.members !== 0) {
+    } else if (lastSyncedCounts.members > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('members').delete().neq('id', '__never__');
@@ -353,7 +351,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.payments !== 0) {
+    } else if (lastSyncedCounts.payments > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('payments').delete().neq('id', '__never__');
@@ -389,7 +387,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.withdrawals !== 0) {
+    } else if (lastSyncedCounts.withdrawals > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('withdrawals').delete().neq('id', '__never__');
@@ -421,7 +419,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.fines !== 0) {
+    } else if (lastSyncedCounts.fines > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('fines').delete().neq('id', '__never__');
@@ -453,7 +451,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.ledger !== 0) {
+    } else if (lastSyncedCounts.ledger > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('ledger').delete().neq('id', '__never__');
@@ -489,7 +487,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.investments !== 0) {
+    } else if (lastSyncedCounts.investments > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('investments').delete().neq('id', '__never__');
@@ -524,7 +522,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.meetings !== 0) {
+    } else if (lastSyncedCounts.meetings > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('meetings').delete().neq('id', '__never__');
@@ -555,7 +553,7 @@ async function performSupabaseSync(db: SocietyDatabase): Promise<void> {
           }
         })()
       );
-    } else if (lastSyncedCounts.polls !== 0) {
+    } else if (lastSyncedCounts.polls > 0) {
       tasks.push(
         (async () => {
           const { error } = await supabaseServer.from('polls').delete().neq('id', '__never__');
@@ -628,7 +626,7 @@ export async function initDbFromSupabase(): Promise<void> {
       supabaseSchemaReady = true;
       const remote = data?.data as SocietyDatabase | undefined;
       if (remote && Array.isArray(remote.admins) && Array.isArray(remote.members)) {
-        const normalized = normalizeLoadedDb(remote);
+        const normalized = normalizeLoadedDb(remote); for (const lm of local.members) { if (!normalized.members.some((m) => m.id === lm.id)) normalized.members.push(lm); } normalized.nextMemberSeq = Math.max(normalized.nextMemberSeq, local.nextMemberSeq);
         writeLocalDb(normalized);
         recordSyncedCounts(normalized);
         return;
@@ -688,7 +686,7 @@ export async function initDbFromSupabase(): Promise<void> {
               ? r.membership_type
               : 'general',
           nomineeName: String(r.nominee_name || ''),
-          nomineeRelation: String(r.nominee_relation || ''),
+          nomineeRelation: String(r.nominee_relation || ''), whatsapp: String(r.whatsapp || ''), nomineePhone: String(r.nominee_phone || ''),
           avatarDataUrl: String(r.avatar_data_url || ''),
           signatureText: String(r.signature_text || ''),
           acceptedRules: Boolean(r.accepted_rules),
@@ -816,7 +814,7 @@ export async function initDbFromSupabase(): Promise<void> {
           remoteMembers.length + 1
         ),
       };
-      const normalizedHydrated = normalizeLoadedDb(hydrated);
+      const normalizedHydrated = normalizeLoadedDb(hydrated); for (const lm of local.members) { if (!normalizedHydrated.members.some((m) => m.id === lm.id)) normalizedHydrated.members.push(lm); }
       writeLocalDb(normalizedHydrated);
       recordSyncedCounts(normalizedHydrated);
     } else if (local.members.length > 0 || local.payments.length > 0) {
@@ -831,8 +829,7 @@ export async function initDbFromSupabase(): Promise<void> {
   }
 }
 
-export async function ensureDbReady(): Promise<void> {
-  if (hasHydratedOnce && (!IS_SERVERLESS || Date.now() - lastHydratedAt < 15000)) {
+export async function ensureDbReady(force = false): Promise<void> { if (!force && hasHydratedOnce && (!IS_SERVERLESS || Date.now() - lastHydratedAt < 15000)) {
     return;
   }
   if (!initPromise) {
