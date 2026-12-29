@@ -32,8 +32,8 @@ export function StatusText({ status }: { status: StatusValue }) {
     status === 'income'
   ) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 whitespace-nowrap">
-        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span className="deposit-status inline-flex items-center gap-2 text-base font-extrabold text-emerald-700 whitespace-nowrap">
+        <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
     );
@@ -41,8 +41,8 @@ export function StatusText({ status }: { status: StatusValue }) {
 
   if (status === 'pending' || status === 'upcoming' || status === 'planned') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
-        <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span className="deposit-status inline-flex items-center gap-2 text-base font-extrabold text-amber-700 whitespace-nowrap">
+        <Clock className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
     );
@@ -50,8 +50,8 @@ export function StatusText({ status }: { status: StatusValue }) {
 
   if (status === 'rejected' || status === 'unpaid' || status === 'expense') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-700 whitespace-nowrap">
-        <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span className="deposit-status inline-flex items-center gap-2 text-base font-extrabold text-red-700 whitespace-nowrap">
+        <XCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
     );
@@ -59,16 +59,16 @@ export function StatusText({ status }: { status: StatusValue }) {
 
   if (status === 'suspended') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 whitespace-nowrap">
-        <PauseCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <span className="deposit-status inline-flex items-center gap-2 text-base font-extrabold text-slate-600 whitespace-nowrap">
+        <PauseCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 whitespace-nowrap">
-      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+    <span className="deposit-status inline-flex items-center gap-2 text-base font-extrabold text-slate-600 whitespace-nowrap">
+      <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </span>
   );
