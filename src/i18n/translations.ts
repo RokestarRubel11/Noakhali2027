@@ -523,7 +523,7 @@ export const translations = {
     newMemberEntrySub: 'শুধুমাত্র জিমেইল ও পাসওয়ার্ড দিয়ে সরাসরি লগইন করুন — অ্যাডমিনের অনুমতির প্রয়োজন নেই। অ্যাপের ভেতরে গিয়ে বাকি তথ্য দেবেন।',
     emailOrPhoneLabel: 'জিমেইল ঠিকানা (Gmail)',
     emailOrPhonePlaceholder: 'yourname@gmail.com',
-    identifierLabel: 'জিমেইল ঠিকানা (অথবা মেম্বার আইডি)',
+    identifierLabel: 'মোবাইল নম্বর / জিমেইল / সদস্য আইডি',
     identifierPlaceholder: 'yourname@gmail.com অথবা HNS-0001',
     emailLabel: 'ইমেইল ঠিকানা',
     passwordLabel: 'পাসওয়ার্ড',
