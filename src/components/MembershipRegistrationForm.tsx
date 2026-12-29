@@ -140,13 +140,13 @@ export function MembershipRegistrationForm({
         dateOfBirth,
         email,
         phone,
-        address,
+        address: address.trim() || '—',
         permanentAddress,
         occupation,
-        nid,
+        nid: nid.trim() || '—',
         membershipType,
         monthlyTarget: Number(monthlyTarget) || 5000,
-        nomineeName,
+        nomineeName: nomineeName.trim() || name.trim(),
         nomineeRelation,
         avatarDataUrl,
         signatureText: signatureText || name,
@@ -413,7 +413,6 @@ export function MembershipRegistrationForm({
                 </label>
                 <input
                   type="text"
-                  required
                   value={nid}
                   onChange={(e) => setNid(e.target.value)}
                   className="sm:col-span-8 min-h-[38px] px-3 py-1.5 rounded-md border border-slate-500 bg-white text-sm font-mono font-semibold text-[#061E54] focus:border-[#0B3B8E] focus:outline-none"
@@ -455,7 +454,6 @@ export function MembershipRegistrationForm({
                 </label>
                 <input
                   type="text"
-                  required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   className="sm:col-span-8 min-h-[38px] px-3 py-1.5 rounded-md border border-slate-500 bg-white text-sm font-semibold text-[#061E54] focus:border-[#0B3B8E] focus:outline-none"
@@ -544,7 +542,6 @@ export function MembershipRegistrationForm({
                 <div className="sm:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
                     type="text"
-                    required
                     value={nomineeName}
                     onChange={(e) => setNomineeName(e.target.value)}
                     placeholder={t('nomineeName')}
