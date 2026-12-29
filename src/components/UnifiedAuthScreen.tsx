@@ -27,7 +27,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
 
   const [authMode, setAuthMode] = useState<'login' | 'create'>('login');
   const [identifier, setIdentifier] = useState(savedIdentifier);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState(''); const [regName, setRegName] = useState(''); const [regPhone, setRegPhone] = useState('');
   const [rememberMe, setRememberMe] = useState(Boolean(savedIdentifier));
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -63,7 +63,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
               : 'Please enter a valid Gmail address.'
           );
         }
-        if (password.length < 6) {
+        if (!regName.trim() || !regPhone.trim()) { throw new Error(lang === 'bn' ? 'নাম ও মোবাইল নম্বর লিখুন।' : 'Please enter your name and mobile number.'); } if (password.length < 6) {
           throw new Error(
             lang === 'bn'
               ? 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'
@@ -76,7 +76,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
           member: MemberPublic;
         }>('/api/auth/member/register', {
           method: 'POST',
-          body: JSON.stringify({ email: cleanEmail, password }),
+          body: JSON.stringify({ email: cleanEmail, password, name: regName.trim(), phone: regPhone.trim() }),
         });
 
         try {
@@ -174,7 +174,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
       notice={notice}
       loading={loading}
       onSubmit={handleSubmit}
-      identifierLabel={
+      extraFields={authMode === 'create' ? (<div className="space-y-3 mb-4"><div><label className="block text-sm font-extrabold text-[#061E54] mb-1">আপনার নাম *</label><input value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="পুরো নাম লিখুন" className="w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><div><label className="block text-sm font-extrabold text-[#061E54] mb-1">মোবাইল নম্বর *</label><input type="tel" value={regPhone} onChange={(e) => setRegPhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><p className="text-xs font-bold text-slate-600">সহজ রেজিস্ট্রেশন: নাম, মোবাইল, Gmail ও পাসওয়ার্ড। পরে লগইন করে পূর্ণ সদস্য ফরম পূরণ করুন।</p></div>) : undefined} identifierLabel={
         authMode === 'create'
           ? lang === 'bn'
             ? 'জিমেইল (Gmail) *'
