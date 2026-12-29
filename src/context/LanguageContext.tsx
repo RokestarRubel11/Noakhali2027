@@ -14,15 +14,15 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const LANG_STORAGE_KEY = 'hns_society_lang';
+const LANG_STORAGE_KEY = 'hns_society_lang_v2';
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     try {
       const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      return saved === 'bn' ? 'bn' : 'en';
+      return saved === 'en' ? 'en' : 'bn';
     } catch {
-      return 'en';
+      return 'bn';
     }
   });
 
