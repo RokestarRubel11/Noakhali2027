@@ -38,7 +38,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
     setError('');
     setNotice('');
     const cleanIdentifier = identifier.trim();
-    if (!cleanIdentifier) {
+    if (!cleanIdentifier && !(authMode === 'create' && regPhone.trim())) {
       setError(
         lang === 'bn'
           ? 'অনুগ্রহ করে মোবাইল নম্বর, জিমেইল অথবা সদস্য আইডি লিখুন।'
@@ -56,14 +56,14 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
     try {
       if (authMode === 'create') {
         const cleanEmail = cleanIdentifier.toLowerCase();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+        if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
           throw new Error(
             lang === 'bn'
               ? 'সঠিক জিমেইল (Gmail) ঠিকানা লিখুন।'
               : 'Please enter a valid Gmail address.'
           );
         }
-        if (!regName.trim() || !regPhone.trim()) { throw new Error(lang === 'bn' ? 'নাম ও মোবাইল নম্বর লিখুন।' : 'Please enter your name and mobile number.'); } if (password.length < 6) {
+        if (!regName.trim() || (!regPhone.trim() && !cleanEmail)) { throw new Error(lang === 'bn' ? 'নাম এবং Saudi/Bangladesh মোবাইল অথবা Gmail লিখুন।' : 'Enter your name and a Saudi/Bangladesh mobile or Gmail.'); } if (password.length < 6) {
           throw new Error(
             lang === 'bn'
               ? 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'
@@ -81,7 +81,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
 
         try {
           if (rememberMe) {
-            window.localStorage.setItem(REMEMBER_IDENTIFIER_KEY, cleanEmail);
+            window.localStorage.setItem(REMEMBER_IDENTIFIER_KEY, cleanEmail || regPhone.trim());
           } else {
             window.localStorage.removeItem(REMEMBER_IDENTIFIER_KEY);
           }
@@ -174,11 +174,11 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
       notice={notice}
       loading={loading}
       onSubmit={handleSubmit}
-      extraFields={authMode === 'create' ? (<div className="space-y-3 mb-4"><div><label className="block text-sm font-extrabold text-[#061E54] mb-1">আপনার নাম *</label><input value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="পুরো নাম লিখুন" className="w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><div><label className="block text-sm font-extrabold text-[#061E54] mb-1">মোবাইল নম্বর *</label><input type="tel" value={regPhone} onChange={(e) => setRegPhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><p className="text-xs font-bold text-slate-600">সহজ রেজিস্ট্রেশন: নাম, মোবাইল, Gmail ও পাসওয়ার্ড। পরে লগইন করে পূর্ণ সদস্য ফরম পূরণ করুন।</p></div>) : undefined} identifierLabel={
+      extraFields={authMode === 'create' ? (<div className="space-y-3 mb-4"><div><label className="block text-sm font-extrabold text-[#061E54] mb-1">আপনার নাম *</label><input value={regName} onChange={(e) => setRegName(e.target.value)} placeholder="পুরো নাম লিখুন" className="w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><div><label className="block text-sm font-extrabold text-[#061E54] mb-1">মোবাইল নম্বর (Saudi/Bangladesh) — অথবা Gmail</label><input type="tel" value={regPhone} onChange={(e) => setRegPhone(e.target.value)} placeholder="+9665XXXXXXXX / 01XXXXXXXXX" className="w-full h-12 px-3 rounded-xl border border-slate-300 text-base font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><p className="text-xs font-bold text-slate-600">সহজ রেজিস্ট্রেশন: নাম, Saudi/Bangladesh মোবাইল অথবা Gmail ও পাসওয়ার্ড — ID সঙ্গে সঙ্গে খুলবে, Admin অনুমতি লাগবে না। পূর্ণ সদস্য ফরমের জন্য Admin অনুমোদন লাগবে।</p></div>) : undefined} identifierLabel={
         authMode === 'create'
           ? lang === 'bn'
-            ? 'জিমেইল (Gmail) *'
-            : 'Gmail Address *'
+            ? 'জিমেইল (Gmail) — অথবা মোবাইল'
+            : 'Gmail — or mobile number'
           : lang === 'bn'
           ? 'মোবাইল নম্বর / জিমেইল / সদস্য আইডি'
           : t('identifierLabel')
