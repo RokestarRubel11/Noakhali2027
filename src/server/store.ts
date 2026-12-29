@@ -36,7 +36,7 @@ export interface SocietyDatabase {
   polls: VotePoll[];
   settings: SocietySettings;
   nextMemberSeq: number;
-  nextReceiptSeq: number;
+  nextReceiptSeq: number; deletedMemberIds?: string[];
 }
 
 const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
@@ -127,7 +127,7 @@ function normalizeLoadedDb(parsed: SocietyDatabase): SocietyDatabase {
   if (!isExactSoleAdmin) {
     parsed.admins = [createMainAdmin()];
   }
-  if (!Array.isArray(parsed.members)) parsed.members = [];
+  if (!Array.isArray(parsed.members)) parsed.members = []; if (!Array.isArray(parsed.deletedMemberIds)) parsed.deletedMemberIds = []; parsed.members = parsed.members.filter((m) => !parsed.deletedMemberIds!.includes(m.id));
   if (!Array.isArray(parsed.payments)) parsed.payments = [];
   if (!Array.isArray(parsed.withdrawals)) parsed.withdrawals = [];
   if (!Array.isArray(parsed.fines)) parsed.fines = [];
@@ -626,7 +626,7 @@ export async function initDbFromSupabase(): Promise<void> {
       supabaseSchemaReady = true;
       const remote = data?.data as SocietyDatabase | undefined;
       if (remote && Array.isArray(remote.admins) && Array.isArray(remote.members)) {
-        const normalized = normalizeLoadedDb(remote); for (const lm of local.members) { if (!normalized.members.some((m) => m.id === lm.id)) normalized.members.push(lm); } normalized.nextMemberSeq = Math.max(normalized.nextMemberSeq, local.nextMemberSeq);
+        const normalized = normalizeLoadedDb(remote); normalized.deletedMemberIds = Array.from(new Set([...(normalized.deletedMemberIds || []), ...(local.deletedMemberIds || [])])); normalized.members = normalized.members.filter((m) => !normalized.deletedMemberIds!.includes(m.id)); for (const lm of local.members) { if (!normalized.deletedMemberIds.includes(lm.id) && !normalized.members.some((m) => m.id === lm.id)) normalized.members.push(lm); } normalized.nextMemberSeq = Math.max(normalized.nextMemberSeq, local.nextMemberSeq);
         writeLocalDb(normalized);
         recordSyncedCounts(normalized);
         return;
@@ -814,7 +814,7 @@ export async function initDbFromSupabase(): Promise<void> {
           remoteMembers.length + 1
         ),
       };
-      const normalizedHydrated = normalizeLoadedDb(hydrated); for (const lm of local.members) { if (!normalizedHydrated.members.some((m) => m.id === lm.id)) normalizedHydrated.members.push(lm); }
+      const normalizedHydrated = normalizeLoadedDb(hydrated); normalizedHydrated.deletedMemberIds = Array.from(new Set([...(normalizedHydrated.deletedMemberIds || []), ...(local.deletedMemberIds || [])])); normalizedHydrated.members = normalizedHydrated.members.filter((m) => !normalizedHydrated.deletedMemberIds!.includes(m.id)); for (const lm of local.members) { if (!normalizedHydrated.deletedMemberIds.includes(lm.id) && !normalizedHydrated.members.some((m) => m.id === lm.id)) normalizedHydrated.members.push(lm); }
       writeLocalDb(normalizedHydrated);
       recordSyncedCounts(normalizedHydrated);
     } else if (local.members.length > 0 || local.payments.length > 0) {
