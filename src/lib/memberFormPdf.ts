@@ -51,4 +51,3 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 595, 842);
   doc.save('member-form-' + (member.memberId || member.id) + '.pdf');
 }
-}
