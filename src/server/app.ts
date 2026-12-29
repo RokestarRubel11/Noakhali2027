@@ -32,7 +32,7 @@ const TOKEN_SECRET =
   process.env.SESSION_SECRET ||
   crypto.createHash('sha256').update(process.cwd() + ':hns-society-secret-key').digest('hex');
 
-function phoneKey(v: string): string { let d = v.replace(/\D/g, ''); if (d.startsWith('00966') || d.startsWith('00880')) d = d.slice(2); if (d.startsWith('966') || d.startsWith('880')) return d; if (d.startsWith('05')) return '966' + d.slice(1); if (d.startsWith('01')) return '880' + d.slice(1); return d; } interface TokenPayload { interface TokenPayload {
+function phoneKey(v: string): string { let d = v.replace(/\D/g, ''); if (d.startsWith('00966') || d.startsWith('00880')) d = d.slice(2); if (d.startsWith('966') || d.startsWith('880')) return d; if (d.startsWith('05')) return '966' + d.slice(1); if (d.startsWith('01')) return '880' + d.slice(1); return d; } interface TokenPayload {
   sub: string;
   role: 'admin' | 'member';
   exp: number;
