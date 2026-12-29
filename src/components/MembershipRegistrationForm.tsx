@@ -50,7 +50,7 @@ export function MembershipRegistrationForm({
   const [motherName, setMotherName] = useState(member?.motherName || '');
   const [dateOfBirth, setDateOfBirth] = useState(member?.dateOfBirth || '');
   const [nid, setNid] = useState(member?.nid || '');
-  const [phone, setPhone] = useState(member?.phone || '');
+  const [phone, setPhone] = useState(member?.phone || ''); const [whatsapp, setWhatsapp] = useState(member?.whatsapp || '');
   const [occupation, setOccupation] = useState(member?.occupation || '');
   const [address, setAddress] = useState(member?.address || '');
   const [permanentAddress, setPermanentAddress] = useState(member?.permanentAddress || '');
@@ -61,11 +61,11 @@ export function MembershipRegistrationForm({
     String(member?.monthlyTarget || defaultMonthlyAmount || 5000)
   );
   const [nomineeName, setNomineeName] = useState(member?.nomineeName || '');
-  const [nomineeRelation, setNomineeRelation] = useState(member?.nomineeRelation || '');
+  const [nomineeRelation, setNomineeRelation] = useState(member?.nomineeRelation || ''); const [nomineePhone, setNomineePhone] = useState(member?.nomineePhone || '');
   const [avatarDataUrl, setAvatarDataUrl] = useState(member?.avatarDataUrl || '');
   const [signatureText, setSignatureText] = useState(member?.signatureText || '');
   const [acceptedRules, setAcceptedRules] = useState(
-    member?.acceptedRules !== undefined ? member.acceptedRules : true
+    member?.acceptedRules !== undefined ? member.acceptedRules : false
   );
 
   const [submitting, setSubmitting] = useState(false);
@@ -79,14 +79,14 @@ export function MembershipRegistrationForm({
     setMotherName(member.motherName || '');
     setDateOfBirth(member.dateOfBirth || '');
     setNid(member.nid || '');
-    setPhone(member.phone || '');
+    setPhone(member.phone || ''); setWhatsapp(member.whatsapp || '');
     setOccupation(member.occupation || '');
     setAddress(member.address || '');
     setPermanentAddress(member.permanentAddress || '');
     setMembershipType(member.membershipType || 'general');
     setMonthlyTarget(String(member.monthlyTarget || defaultMonthlyAmount || 5000));
     setNomineeName(member.nomineeName || '');
-    setNomineeRelation(member.nomineeRelation || '');
+    setNomineeRelation(member.nomineeRelation || ''); setNomineePhone(member.nomineePhone || '');
     setAvatarDataUrl(member.avatarDataUrl || '');
     setSignatureText(member.signatureText || member.name || '');
     setAcceptedRules(member.acceptedRules !== undefined ? member.acceptedRules : true);
@@ -139,7 +139,7 @@ export function MembershipRegistrationForm({
         motherName,
         dateOfBirth,
         email,
-        phone,
+        phone, whatsapp,
         address: address.trim() || '—',
         permanentAddress,
         occupation,
@@ -147,7 +147,7 @@ export function MembershipRegistrationForm({
         membershipType,
         monthlyTarget: Number(monthlyTarget) || 5000,
         nomineeName: nomineeName.trim() || name.trim(),
-        nomineeRelation,
+        nomineeRelation, nomineePhone,
         avatarDataUrl,
         signatureText: signatureText || name,
         acceptedRules,
@@ -620,7 +620,7 @@ export function MembershipRegistrationForm({
             </div>
           </div>
 
-          {/* Bottom 3-Column Section: Rules + Member Signature + Officer Signature */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3"><div className="space-y-1"><label className="block text-xs sm:text-sm font-extrabold text-[#061E54]">WhatsApp নম্বর *</label><input type="tel" required value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} placeholder="01XXXXXXXXX" className="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div><div className="space-y-1"><label className="block text-xs sm:text-sm font-extrabold text-[#061E54]">নমিনির মোবাইল নম্বর *</label><input type="tel" required value={nomineePhone} onChange={(e) => setNomineePhone(e.target.value)} placeholder="01XXXXXXXXX" className="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold focus:border-[#0B3B8E] focus:outline-none" /></div></div>{/* Bottom 3-Column Section: Rules + Member Signature + Officer Signature */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 pt-2">
             {/* সদস্যদের নিয়মাবলী Box */}
             <div className="md:col-span-6 rounded-xl border border-[#0B3B8E] overflow-hidden bg-white">
