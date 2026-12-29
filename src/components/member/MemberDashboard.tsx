@@ -1022,14 +1022,13 @@ export function MemberDashboard({ onLogout }: { onLogout: () => void }) {
             </div>
           )}
 
-          {tab === 'profile' && (
+          {tab === 'profile' && (<><div className="mb-4 flex justify-end"><button type="button" onClick={async () => { try { const { downloadMemberFormPdf } = await import('../../lib/memberFormPdf.ts'); await downloadMemberFormPdf(data.member); } catch { showToast(lang === 'bn' ? 'PDF ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।' : 'Could not download the PDF. Please try again.'); } }} className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-800"><FileDown className="h-4 w-4" /><span>{lang === 'bn' ? 'সদস্য ফরম PDF ডাউনলোড' : 'Download Member Form PDF'}</span></button></div>
             <MembershipRegistrationForm
               mode="member"
               member={data.member}
               defaultMonthlyAmount={data.settings.monthlyDepositAmount}
               onMemberSaved={loadData}
-              onToast={showToast}
-            />
+              onToast={showToast} /></>
           )}
 
           {tab === 'pay' && (
