@@ -912,7 +912,7 @@ export function sanitizeMember(m: MemberStored): MemberPublic {
     nid: m.nid,
     membershipType: m.membershipType || 'general',
     nomineeName: m.nomineeName,
-    nomineeRelation: m.nomineeRelation,
+    nomineeRelation: m.nomineeRelation, whatsapp: m.whatsapp || '', nomineePhone: m.nomineePhone || '',
     avatarDataUrl: m.avatarDataUrl || '',
     signatureText: m.signatureText || '',
     acceptedRules: Boolean(m.acceptedRules),
