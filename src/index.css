@@ -4,11 +4,11 @@
   --font-sans: "Hind Siliguri", "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy-950: #04184A;
-  --color-navy-900: #061E54;
-  --color-navy-800: #09328E;
-  --color-navy-700: #0D47BD;
-  --color-navy-600: #145CE0;
+  --color-navy-950: #052E16;
+  --color-navy-900: #064E2B;
+  --color-navy-800: #0B6B3A;
+  --color-navy-700: #128A4A;
+  --color-navy-600: #16A34A;
   --color-gold-600: #C99700;
   --color-gold-500: #F5C518;
   --color-gold-400: #FFD426;
@@ -24,14 +24,14 @@
   }
 
   body {
-    background-color: #EAF3FF;
-    color: #061E54;
+    background-color: #EEF9F1;
+    color: #064E2B;
     font-weight: 500;
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+body{background:linear-gradient(180deg,#E8F8EE 0%,#FFFFFF 52%,#F0FDF4 100%)!important;color:#06351F} button{border-radius:14px;transition:filter .15s ease,transform .15s ease} button:hover{filter:brightness(1.06)} button:active{transform:scale(.99)} input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{background:#FFFFFF!important;border:1.5px solid #BFE7CC!important;border-radius:14px!important;min-height:52px;box-shadow:inset 0 1px 2px rgba(6,78,43,.05)} input:focus,select:focus,textarea:focus{outline:3px solid #A7F3C7!important;border-color:#16A34A!important} [class*="bg-white"]{box-shadow:0 10px 30px rgba(6,78,43,.09)} [class*="rounded-2xl"],[class*="rounded-3xl"]{border-color:#D9F1E1} [class*="bg-[#0B3B8E]"],[class*="bg-[#09328E]"],[class*="bg-[#061E54]"],[class*="bg-[#0D47BD]"],[class*="bg-blue-"]{background-color:#0B7A3E!important;color:#FFFFFF!important} [class*="text-blue-"],[class*="text-[#0B3B8E]"],[class*="text-[#09328E]"]{color:#0B6B3A!important} [class*="border-blue-"],[class*="border-[#09328E]"]{border-color:#86D3A3!important} [class*="bg-[#EAF3FF]"],[class*="bg-blue-50"]{background-color:#EEF9F1!important} a{color:#0B6B3A} table{background:#FFFFFF} th{background:#EAF7EE!important;color:#064E2B!important} .tabular-nums {
+  .tabular-nums{font-variant-numeric:tabular-nums;
 }
 
 /* Safe area padding for Android/mobile bottom nav */
