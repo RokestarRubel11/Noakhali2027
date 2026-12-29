@@ -35,7 +35,7 @@ import {
   X,
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.tsx';
-import { ApiError, apiRequest, getAdminToken, setAdminToken } from '../../lib/api.ts';
+import { ApiError, apiRequest, getAdminToken, setAdminToken } from '../../lib/api.ts'; import { downloadMemberFormPdf } from '../../lib/memberFormPdf.ts';
 import type {
   AdminOverviewResponse,
   MemberPublic,
@@ -415,7 +415,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     );
   }
 
-  const pendingAccountMembers = data.members.filter((m) => m.status === 'pending');
+  const pendingAccountMembers: MemberPublic[] = []; // IDs open automatically; only full form needs approval
 
   const pendingRegistrationMembers = data.members.filter(
     (m) => (m.registrationStatus || (m.registrationCompleted ? 'approved' : 'unsubmitted')) === 'pending'
@@ -1267,7 +1267,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                               </div>
                             )}
 
-                            {m.status !== 'pending' && (
+                            <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> {m.status !== 'pending' && (
                               <button
                                 type="button"
                                 onClick={() => handleToggleMemberStatus(m)}
@@ -1393,7 +1393,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                                         {t('rejectRegistrationBtn')}
                                       </button>
                                     )}
-                                    {m.status !== 'pending' && (
+                                    <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> {m.status !== 'pending' && (
                                       <button
                                         type="button"
                                         onClick={() => handleToggleMemberStatus(m)}
