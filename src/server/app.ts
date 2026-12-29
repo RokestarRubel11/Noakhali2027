@@ -446,7 +446,7 @@ export function createApiApp(): express.Express {
       membershipType,
       monthlyTarget,
       nomineeName,
-      nomineeRelation,
+      nomineeRelation,       whatsapp,       nomineePhone,
       avatarDataUrl,
       signatureText,
       acceptedRules,
@@ -505,7 +505,7 @@ export function createApiApp(): express.Express {
           ? (membershipType as 'honorable' | 'other')
           : ('general' as const),
       nomineeName: typeof nomineeName === 'string' ? nomineeName.trim() : '',
-      nomineeRelation: typeof nomineeRelation === 'string' ? nomineeRelation.trim() : '',
+      nomineeRelation: typeof nomineeRelation === 'string' ? nomineeRelation.trim() : '',       whatsapp: typeof whatsapp === 'string' ? whatsapp.trim() : '',       nomineePhone: typeof nomineePhone === 'string' ? nomineePhone.trim() : '',
       avatarDataUrl:
         typeof avatarDataUrl === 'string' && avatarDataUrl.length < 10_000_000 ? avatarDataUrl : '',
       signatureText: typeof signatureText === 'string' ? signatureText.trim() : '',
@@ -546,7 +546,7 @@ export function createApiApp(): express.Express {
       address,
       nid,
       nomineeName,
-      nomineeRelation,
+      nomineeRelation,       whatsapp,       nomineePhone,
       monthlyTarget,
       password,
     } = req.body ?? {};
@@ -584,7 +584,7 @@ export function createApiApp(): express.Express {
       address: typeof address === 'string' ? address.trim() : '',
       nid: typeof nid === 'string' ? nid.trim() : '',
       nomineeName: typeof nomineeName === 'string' ? nomineeName.trim() : '',
-      nomineeRelation: typeof nomineeRelation === 'string' ? nomineeRelation.trim() : '',
+      nomineeRelation: typeof nomineeRelation === 'string' ? nomineeRelation.trim() : '',       whatsapp: typeof whatsapp === 'string' ? whatsapp.trim() : '',       nomineePhone: typeof nomineePhone === 'string' ? nomineePhone.trim() : '',
       permanentAddress: '',
       occupation: '',
       avatarDataUrl: '',
@@ -613,7 +613,7 @@ export function createApiApp(): express.Express {
       address,
       nid,
       nomineeName,
-      nomineeRelation,
+      nomineeRelation,       whatsapp,       nomineePhone,
       monthlyTarget,
       status,
       registrationStatus,
@@ -1139,7 +1139,7 @@ export function createApiApp(): express.Express {
       nid,
       membershipType,
       nomineeName,
-      nomineeRelation,
+      nomineeRelation,       whatsapp,       nomineePhone,
       monthlyTarget,
       avatarDataUrl,
       signatureText,
@@ -1182,7 +1182,7 @@ export function createApiApp(): express.Express {
       member.membershipType = membershipType;
     }
     member.nomineeName = nomineeName.trim();
-    member.nomineeRelation = typeof nomineeRelation === 'string' ? nomineeRelation.trim() : '';
+    member.nomineeRelation = typeof nomineeRelation === 'string' ? nomineeRelation.trim() : '';     member.whatsapp = typeof whatsapp === 'string' ? whatsapp.trim() : '';     member.nomineePhone = typeof nomineePhone === 'string' ? nomineePhone.trim() : '';
     if (typeof monthlyTarget === 'number' && monthlyTarget > 0) {
       member.monthlyTarget = monthlyTarget;
     }
@@ -1345,7 +1345,7 @@ export function createApiApp(): express.Express {
       membershipType,
       monthlyTarget,
       nomineeName,
-      nomineeRelation,
+      nomineeRelation,       whatsapp,       nomineePhone,
       avatarDataUrl,
       signatureText,
       acceptedRules,
