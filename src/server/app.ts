@@ -1108,7 +1108,7 @@ export function createApiApp(): express.Express {
     res.json({ settings: db.settings });
   });
 
-  app.post('/api/admin/admins', requireAdmin, (_req, res) => {
+  app.delete('/api/admin/members/:id', requireAdmin, async (req, res) => { const db = loadDb(); const member = db.members.find((m) => m.id === req.params.id); if (!member) { res.status(404).json({ error: 'Member not found' }); return; } db.deletedMemberIds = Array.from(new Set([...(db.deletedMemberIds || []), member.id])); db.members = db.members.filter((m) => m.id !== member.id); const removedPayments = db.payments.filter((p) => p.memberDocId === member.id); const removedWithdrawals = db.withdrawals.filter((w) => w.memberDocId === member.id); const removedFines = db.fines.filter((f) => f.memberDocId === member.id); db.payments = db.payments.filter((p) => p.memberDocId !== member.id); db.withdrawals = db.withdrawals.filter((w) => w.memberDocId !== member.id); db.fines = db.fines.filter((f) => f.memberDocId !== member.id); await saveDbAsync(db); deleteSupabaseRow('members', member.id); removedPayments.forEach((p) => deleteSupabaseRow('payments', p.id)); removedWithdrawals.forEach((w) => deleteSupabaseRow('withdrawals', w.id)); removedFines.forEach((f) => deleteSupabaseRow('fines', f.id)); res.json({ ok: true, deletedMemberId: member.memberId }); }); app.post('/api/admin/admins', requireAdmin, (_req, res) => {
     res.status(403).json({ error: 'Admin panel access is locked to the sole authorized administrator.' });
   });
 
