@@ -41,8 +41,8 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
     if (!cleanIdentifier) {
       setError(
         lang === 'bn'
-          ? 'অনুগ্রহ করে আপনার জিমেইল অথবা মেম্বার আইডি লিখুন।'
-          : 'Please enter your Gmail address or Member ID.'
+          ? 'অনুগ্রহ করে মোবাইল নম্বর, জিমেইল অথবা সদস্য আইডি লিখুন।'
+          : 'Please enter your mobile number, Gmail address or Member ID.'
       );
       return;
     }
@@ -188,7 +188,7 @@ export function UnifiedAuthScreen({ onSuccess }: UnifiedAuthScreenProps) {
           ? 'yourname@gmail.com'
           : lang === 'bn'
           ? 'জিমেইল অথবা সদস্য আইডি লিখুন'
-          : 'yourname@gmail.com or HNS-0001'
+          : '01XXXXXXXXX / yourname@gmail.com / HNS-0001'
       }
       passwordMinLength={6}
     />
