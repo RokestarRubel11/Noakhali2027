@@ -1,11 +1,11 @@
-import type { MemberPublic } from '../types.ts';
+import type { MemberPublic } from '../types.ts'; import { closeReservedPdfWindow, deliverPdf, reportPdfError, reservePdfWindow } from './downloadPdf.ts';
 
 const LOGO_URL = '/assets/aistudio/______________________________________a19d7be5.png';
 const FONT = '"Hind Siliguri", "Noto Sans Bengali", sans-serif';
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
-    const img = new Image();
+    const img = new Image(); if (/^https?:\/\//i.test(src)) img.crossOrigin = 'anonymous'; // non-CORS photos must not taint canvas
     const timer = window.setTimeout(() => resolve(null), 4000);
     img.onload = () => { window.clearTimeout(timer); resolve(img); };
     img.onerror = () => { window.clearTimeout(timer); resolve(null); };
@@ -36,13 +36,13 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   return lines.slice(0, 3);
 }
 
-export async function downloadMemberFormPdf(member: MemberPublic): Promise<void> {
+export async function downloadMemberFormPdf(member: MemberPublic): Promise<void> { const reserved = reservePdfWindow(); try {
   const { default: jsPDF } = await import('jspdf');
-  try { await document.fonts.ready; } catch { /* use fallback font */ }
+  try { await Promise.race([document.fonts.ready, new Promise((r) => window.setTimeout(r, 3000))]); } catch { /* use fallback font */ }
   const canvas = document.createElement('canvas');
   canvas.width = 1240; canvas.height = 1754;
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) throw new Error('Canvas is not available');
   const [logo, photo] = await Promise.all([
     loadImage(LOGO_URL),
     member.avatarDataUrl ? loadImage(member.avatarDataUrl) : Promise.resolve(null),
@@ -209,5 +209,5 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
 
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 595, 842);
-  doc.save('member-form-' + (member.memberId || member.id) + '.pdf');
+  deliverPdf(doc, 'member-form-' + (member.memberId || member.id) + '.pdf', reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
