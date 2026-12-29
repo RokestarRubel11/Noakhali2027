@@ -227,7 +227,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     }
   };
 
-  const handleRegistrationDecision = async (
+  const handleDeleteMember = async (m: MemberPublic) => { const ok = window.confirm(lang === 'bn' ? `আপনি কি নিশ্চিত? ${m.name || m.memberId} (${m.memberId}) সদস্যকে ডিলেট করবেন? এই কাজ ফেরত নেওয়া যাবে না।` : `Are you sure you want to delete ${m.name || m.memberId} (${m.memberId})? This cannot be undone.`); if (!ok) return; try { await apiRequest(`/api/admin/members/${m.id}`, { method: 'DELETE', token: getAdminToken() }); await loadData(); showToast(lang === 'bn' ? 'সদস্য ডিলেট হয়েছে' : 'Member deleted'); } catch (err) { showToast(err instanceof Error ? err.message : 'Error', true); } }; const handleRegistrationDecision = async (
     m: MemberPublic,
     registrationStatus: 'approved' | 'rejected'
   ) => {
@@ -1267,7 +1267,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                               </div>
                             )}
 
-                            <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> {m.status !== 'pending' && (
+                            <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> <button type="button" onClick={() => handleDeleteMember(m)} className="min-h-[48px] px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-extrabold cursor-pointer whitespace-nowrap shadow-sm">🗑 ডিলেট</button> {m.status !== 'pending' && (
                               <button
                                 type="button"
                                 onClick={() => handleToggleMemberStatus(m)}
@@ -1393,7 +1393,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                                         {t('rejectRegistrationBtn')}
                                       </button>
                                     )}
-                                    <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> {m.status !== 'pending' && (
+                                    <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> <button type="button" onClick={() => handleDeleteMember(m)} className="min-h-[48px] px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-extrabold cursor-pointer whitespace-nowrap shadow-sm">🗑 ডিলেট</button> {m.status !== 'pending' && (
                                       <button
                                         type="button"
                                         onClick={() => handleToggleMemberStatus(m)}
