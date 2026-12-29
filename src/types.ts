@@ -46,7 +46,7 @@ export interface MemberPublic {
   nid: string;
   membershipType?: MembershipType;
   nomineeName: string;
-  nomineeRelation: string;
+  nomineeRelation: string; whatsapp?: string; nomineePhone?: string;
   avatarDataUrl?: string;
   signatureText?: string;
   acceptedRules?: boolean;
