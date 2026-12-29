@@ -260,8 +260,7 @@ export function PortalAuthLayout({
                         autoCapitalize="none"
                         autoCorrect="off"
                         spellCheck={false}
-                        autoComplete={isCreateMode ? 'email' : 'username'}
-                        required
+                        autoComplete={isCreateMode ? 'email' : 'username'} required={!isCreateMode}
                         value={identifier}
                         onChange={(e) => onIdentifierChange(e.target.value)}
                         placeholder={identifierPlaceholder}
