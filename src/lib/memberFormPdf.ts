@@ -205,25 +205,6 @@ export async function downloadMemberFormPdf(member: MemberPublic): Promise<void>
   ctx.fillText('আমি ঘোষণা করছি যে উপরের তথ্য সঠিক এবং সমিতির শর্তাবলী মেনে চলতে সম্মত আছি।', 620, y + 38);
   y += 86;
 
-  // Signature boxes
-  const sigY = Math.min(y, 1540);
-  const boxes: Array<[number, string, string]> = [
-    [70, member.signatureText || member.name || '', 'সদস্যের স্বাক্ষর / Member Signature'],
-    [470, new Date().toLocaleDateString('en-GB'), 'তারিখ / Date'],
-    [800, '', 'অ্যাডমিনের স্বাক্ষর ও সিল / Admin Signature & Seal'],
-  ];
-  for (const [x, value, label] of boxes) {
-    ctx.fillStyle = '#ffffff'; roundRect(ctx, x, sigY, 370, 104, 12); ctx.fill();
-    ctx.strokeStyle = '#BFE7CC'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.textAlign = 'center'; ctx.fillStyle = '#0B3B8E';
-    ctx.font = 'italic bold 30px ' + FONT;
-    if (value) ctx.fillText(value, x + 185, sigY + 48);
-    ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(x + 28, sigY + 64); ctx.lineTo(x + 342, sigY + 64); ctx.stroke();
-    ctx.fillStyle = '#475569'; ctx.font = '600 20px ' + FONT;
-    ctx.fillText(label, x + 185, sigY + 92);
-  }
-
   // Footer
   const footer = ctx.createLinearGradient(40, 1660, 1200, 1714);
   footer.addColorStop(0, '#052E16'); footer.addColorStop(0.5, '#0B7A3E'); footer.addColorStop(1, '#0B3B8E');
