@@ -85,9 +85,9 @@ export function PortalAuthLayout({
   ];
 
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col bg-gradient-to-b from-[#BCE2FF] via-[#DCEEFF] to-[#D4F0DE] text-[#061E54] relative overflow-x-hidden">
+    <div className="min-h-[100dvh] w-full flex flex-col bg-gradient-to-b from-[#C8F2D8] via-[#E6F7EC] to-[#D4F0DE] text-[#064E2B] relative overflow-x-hidden">
       {/* Top Scenic Curved Header matching Image 3 */}
-      <header className="relative w-full pt-3 sm:pt-4 pb-6 sm:pb-7 px-3.5 sm:px-8 overflow-hidden bg-gradient-to-b from-[#D2EBFF] via-[#EBF6FF] to-white/90">
+      <header className="relative w-full pt-3 sm:pt-4 pb-6 sm:pb-7 px-3.5 sm:px-8 overflow-hidden bg-gradient-to-b from-[#DFF5E7] via-[#F2FBF5] to-white/90">
         {/* Subtle decorative emerald & navy top corner waves */}
         <svg
           viewBox="0 0 1440 120"
@@ -95,7 +95,7 @@ export function PortalAuthLayout({
           className="absolute top-0 left-0 w-full h-16 sm:h-24 pointer-events-none opacity-95"
           aria-hidden="true"
         >
-          <path d="M0,0 L460,0 C310,60 150,82 0,105 Z" fill="#0B3B8E" />
+          <path d="M0,0 L460,0 C310,60 150,82 0,105 Z" fill="#0B6B3A" />
           <path d="M0,0 L390,0 C260,55 125,75 0,92 Z" fill="#168A3D" opacity="0.85" />
           <path d="M1440,0 L1080,0 C1210,45 1330,68 1440,90 Z" fill="#168A3D" opacity="0.22" />
         </svg>
@@ -106,7 +106,7 @@ export function PortalAuthLayout({
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#8DB7FA] text-xs sm:text-sm font-bold text-[#041E5C] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
+                className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#86D3A3] text-xs sm:text-sm font-bold text-[#052E16] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
               >
                 <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t('backToGateway')}</span>
@@ -123,7 +123,7 @@ export function PortalAuthLayout({
               <SocietyCrest className="w-20 h-20 sm:w-24 sm:h-24 rounded-full" />
             </div>
 
-            <h1 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#041E5C] leading-none">
+            <h1 className="mt-2.5 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#052E16] leading-none">
               {lang === 'bn' ? t('societyNameTop') : 'Hello Noakhali'}
             </h1>
             <div className="mt-1 text-xl sm:text-3xl font-extrabold text-[#0D7A32] leading-tight">
@@ -131,11 +131,11 @@ export function PortalAuthLayout({
             </div>
 
             <div className="mt-2 flex items-center justify-center gap-3 w-full max-w-md">
-              <span className="flex-1 h-[1.5px] bg-[#0B3B8E]/45 rounded-full" />
-              <p className="text-sm sm:text-lg font-extrabold text-[#041E5C] whitespace-nowrap">
+              <span className="flex-1 h-[1.5px] bg-[#0B6B3A]/45 rounded-full" />
+              <p className="text-sm sm:text-lg font-extrabold text-[#052E16] whitespace-nowrap">
                 {lang === 'bn' ? '“সঞ্চয়ে শক্তি, ঐক্যে উন্নতি”' : t('societyMotto')}
               </p>
-              <span className="flex-1 h-[1.5px] bg-[#0B3B8E]/45 rounded-full" />
+              <span className="flex-1 h-[1.5px] bg-[#0B6B3A]/45 rounded-full" />
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export function PortalAuthLayout({
         {customContent ? (
           customContent
         ) : (
-          <div className="w-full rounded-[28px] overflow-hidden shadow-[0_18px_46px_-12px_rgba(4,30,92,0.32)] border-2 border-[#7FAEF8] grid grid-cols-1 lg:grid-cols-12 bg-gradient-to-br from-[#062C7A] via-[#0B45A8] to-[#117A42]">
+          <div className="w-full rounded-[28px] overflow-hidden shadow-[0_18px_46px_-12px_rgba(4,30,92,0.32)] border-2 border-[#6FCB93] grid grid-cols-1 lg:grid-cols-12 bg-gradient-to-br from-[#075C33] via-[#0E7A3E] to-[#117A42]">
             {/* Left Split Panel (Matching Image 3 Navy/Emerald Feature Column) */}
             <div className="lg:col-span-5 text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
               <div className="relative z-10">
@@ -211,7 +211,7 @@ export function PortalAuthLayout({
                     className={`inline-flex items-center gap-2.5 px-7 sm:px-10 py-2.5 rounded-full text-white border-[3px] border-white shadow-md whitespace-nowrap ${
                       isCreateMode
                         ? 'bg-gradient-to-r from-[#0D7A32] via-[#138D3D] to-[#169C43]'
-                        : 'bg-gradient-to-r from-[#041E5C] via-[#0B3B8E] to-[#0E49C9]'
+                        : 'bg-gradient-to-r from-[#052E16] via-[#0B6B3A] to-[#12994B]'
                     }`}
                   >
                     {isCreateMode ? (
@@ -242,8 +242,8 @@ export function PortalAuthLayout({
 
                 <form onSubmit={onSubmit} noValidate className="space-y-4">
                   {/* Identifier / Gmail Input */}
-                  <div className="rounded-xl bg-[#FAFCFF] border border-[#B5CFF8] focus-within:border-[#0B3899] focus-within:ring-2 focus-within:ring-[#0B3899]/15 px-3.5 py-2 flex items-center gap-3 transition-all">
-                    <div className="w-9 h-9 rounded-full bg-[#09328E] text-white flex items-center justify-center shrink-0">
+                  <div className="rounded-xl bg-[#FAFCFF] border border-[#A7E8BE] focus-within:border-[#0B6B3A] focus-within:ring-2 focus-within:ring-[#0B6B3A]/15 px-3.5 py-2 flex items-center gap-3 transition-all">
+                    <div className="w-9 h-9 rounded-full bg-[#0B6B3A] text-white flex items-center justify-center shrink-0">
                       {role === 'admin' || isCreateMode ? (
                         <Mail className="w-4 h-4" aria-hidden="true" />
                       ) : (
@@ -265,14 +265,14 @@ export function PortalAuthLayout({
                         value={identifier}
                         onChange={(e) => onIdentifierChange(e.target.value)}
                         placeholder={identifierPlaceholder}
-                        className="w-full bg-transparent text-base sm:text-lg font-bold text-[#061E54] placeholder:text-slate-400 focus:outline-none py-0.5"
+                        className="w-full bg-transparent text-base sm:text-lg font-bold text-[#064E2B] placeholder:text-slate-400 focus:outline-none py-0.5"
                       />
                     </div>
                   </div>
 
                   {/* Password Input with Eye Toggle */}
-                  <div className="rounded-xl bg-[#FAFCFF] border border-[#B5CFF8] focus-within:border-[#0B3899] focus-within:ring-2 focus-within:ring-[#0B3899]/15 px-3.5 py-2.5 flex items-center gap-3 transition-all">
-                    <div className="w-10 h-10 rounded-full bg-[#09328E] text-white flex items-center justify-center shrink-0">
+                  <div className="rounded-xl bg-[#FAFCFF] border border-[#A7E8BE] focus-within:border-[#0B6B3A] focus-within:ring-2 focus-within:ring-[#0B6B3A]/15 px-3.5 py-2.5 flex items-center gap-3 transition-all">
+                    <div className="w-10 h-10 rounded-full bg-[#0B6B3A] text-white flex items-center justify-center shrink-0">
                       <Lock className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -290,13 +290,13 @@ export function PortalAuthLayout({
                         value={password}
                         onChange={(e) => onPasswordChange(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full bg-transparent text-base sm:text-lg font-bold text-[#061E54] placeholder:text-slate-400 focus:outline-none py-0.5"
+                        className="w-full bg-transparent text-base sm:text-lg font-bold text-[#064E2B] placeholder:text-slate-400 focus:outline-none py-0.5"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="min-h-[38px] min-w-[38px] rounded-full hover:bg-blue-50 text-slate-500 hover:text-[#0B3899] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      className="min-h-[38px] min-w-[38px] rounded-full hover:bg-blue-50 text-slate-500 hover:text-[#0B6B3A] flex items-center justify-center transition-colors cursor-pointer shrink-0"
                       aria-label={showPassword ? t('hidePassword') : t('showPassword')}
                     >
                       {showPassword ? <Eye className="w-5 h-5" /> : <EyeOff className="w-5 h-5" />}
@@ -310,7 +310,7 @@ export function PortalAuthLayout({
                     className={`w-full min-h-[50px] px-6 py-3 rounded-xl hover:brightness-105 active:scale-[0.99] disabled:opacity-60 text-white font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
                       isCreateMode
                         ? 'bg-gradient-to-r from-[#0D7A32] via-[#138D3D] to-[#169C43] shadow-[0_6px_18px_-4px_rgba(22,138,61,0.45)]'
-                        : 'bg-gradient-to-r from-[#04287A] via-[#0B46BA] to-[#0E56DC] shadow-[0_6px_18px_-4px_rgba(11,70,186,0.5)]'
+                        : 'bg-gradient-to-r from-[#064E2B] via-[#0E7A3E] to-[#16A34A] shadow-[0_6px_18px_-4px_rgba(11,70,186,0.5)]'
                     }`}
                   >
                     {isCreateMode ? (
@@ -341,7 +341,7 @@ export function PortalAuthLayout({
                       <span
                         className={`w-4 h-4 rounded border flex items-center justify-center ${
                           rememberMe
-                            ? 'border-[#0B3B8E] bg-[#0B3B8E] text-white'
+                            ? 'border-[#0B6B3A] bg-[#0B6B3A] text-white'
                             : 'border-slate-400 bg-white'
                         }`}
                       >
@@ -356,7 +356,7 @@ export function PortalAuthLayout({
                       <button
                         type="button"
                         onClick={() => setShowForgotHelp((prev) => !prev)}
-                        className="inline-flex items-center gap-1 min-h-[34px] text-xs font-bold text-[#0B3B8E] hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 min-h-[34px] text-xs font-bold text-[#0B6B3A] hover:underline cursor-pointer"
                       >
                         <KeyRound className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{t('forgotPassword')}</span>
@@ -395,8 +395,8 @@ export function PortalAuthLayout({
                       {role === 'unified' && (
                         <p className="text-center text-xs font-bold text-slate-500 pt-1">
                           {lang === 'bn'
-                            ? 'নতুন সদস্যরা আগে Create ID করুন (অ্যাডমিন অনুমোদনের পর লগইন হবে)'
-                            : 'New members: use Create ID first (login unlocks after Admin approval)'}
+                            ? 'নতুন সদস্য: Create ID করলেই ID সঙ্গে সঙ্গে খুলবে — Admin অনুমতি লাগবে না'
+                            : 'New members: Create ID opens automatically — no Admin approval needed'}
                         </p>
                       )}
                     </>
@@ -406,7 +406,7 @@ export function PortalAuthLayout({
                     <button
                       type="button"
                       onClick={onBackToLogin}
-                      className="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 hover:border-[#09328E] bg-slate-50 hover:bg-blue-50/60 text-[#041E5C] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 hover:border-[#0B6B3A] bg-slate-50 hover:bg-blue-50/60 text-[#052E16] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                       <span>{t('backToLoginLabel')}</span>
@@ -420,7 +420,7 @@ export function PortalAuthLayout({
       </main>
 
       {/* Bottom Dark Navy Footer matching Image 3 */}
-      <footer className="relative z-10 w-full bg-[#041E5C] text-white py-3.5 px-4 text-center border-t border-[#1443A6]">
+      <footer className="relative z-10 w-full bg-[#052E16] text-white py-3.5 px-4 text-center border-t border-[#0E7A3E]">
         <p className="text-xs sm:text-sm font-medium text-blue-50">{t('copyrightLine')}</p>
         <p className="text-xs font-bold text-[#FFD426] mt-0.5 tracking-wide">
           {t('mottoTriplet')}
