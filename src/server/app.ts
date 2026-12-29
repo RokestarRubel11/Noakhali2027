@@ -32,7 +32,7 @@ const TOKEN_SECRET =
   process.env.SESSION_SECRET ||
   crypto.createHash('sha256').update(process.cwd() + ':hns-society-secret-key').digest('hex');
 
-interface TokenPayload {
+function phoneKey(v: string): string { let d = v.replace(/\D/g, ''); if (d.startsWith('00966') || d.startsWith('00880')) d = d.slice(2); if (d.startsWith('966') || d.startsWith('880')) return d; if (d.startsWith('05')) return '966' + d.slice(1); if (d.startsWith('01')) return '880' + d.slice(1); return d; } interface TokenPayload { interface TokenPayload {
   sub: string;
   role: 'admin' | 'member';
   exp: number;
@@ -117,14 +117,14 @@ function requireMember(
     res.status(403).json({ error: 'Forbidden: Member account not found' });
     return;
   }
-  if (member.status === 'pending') {
+  if (false) { // Member ID opens automatically; only the full form needs Admin approval
     res.status(403).json({
       error:
         'আপনার আইডি এখনও অ্যাডমিনের অনুমোদনের অপেক্ষায় রয়েছে। অ্যাডমিন অনুমোদন দিলে প্রবেশ করতে পারবেন। (Your ID is awaiting Admin approval.)',
     });
     return;
   }
-  if (member.status !== 'active') {
+  if (member.status === 'suspended') {
     res.status(403).json({ error: 'Account suspended. Please contact society administration.' });
     return;
   }
@@ -313,7 +313,7 @@ export function createApiApp(): express.Express {
       (m) =>
         m.memberId.toLowerCase() === clean ||
         (m.email && m.email.toLowerCase() === clean) ||
-        (m.phone && m.phone.toLowerCase() === clean)
+        (m.phone && phoneKey(clean).length >= 9 && phoneKey(m.phone) === phoneKey(clean))
     );
 
     if (!member) {
@@ -331,7 +331,7 @@ export function createApiApp(): express.Express {
       res.status(401).json({ error: 'Incorrect password for this account' });
       return;
     }
-    if (member.status === 'pending') {
+    if (false) { // Member ID opens automatically; only the full form needs Admin approval
       res.status(403).json({
         error:
           'আপনার আইডি এখনও অ্যাডমিনের অনুমোদনের অপেক্ষায় রয়েছে। অ্যাডমিন অনুমোদন দিলে প্রবেশ করতে পারবেন। (Your ID is awaiting Admin approval.)',
@@ -396,7 +396,7 @@ export function createApiApp(): express.Express {
       (m) =>
         m.memberId.toLowerCase() === clean ||
         (m.email && m.email.toLowerCase() === clean) ||
-        (m.phone && m.phone.toLowerCase() === clean)
+        (m.phone && phoneKey(clean).length >= 9 && phoneKey(m.phone) === phoneKey(clean))
     );
 
     if (!member) {
@@ -414,7 +414,7 @@ export function createApiApp(): express.Express {
       res.status(401).json({ error: 'Incorrect password for this account' });
       return;
     }
-    if (member.status === 'pending') {
+    if (false) { // Member ID opens automatically; only the full form needs Admin approval
       res.status(403).json({
         error:
           'আপনার আইডি এখনও অ্যাডমিনের অনুমোদনের অপেক্ষায় রয়েছে। অ্যাডমিন অনুমোদন দিলে প্রবেশ করতে পারবেন। (Your ID is awaiting Admin approval.)',
@@ -460,7 +460,7 @@ export function createApiApp(): express.Express {
 
     const db = loadDb();
     const normalizedEmail = hasEmail ? email.trim().toLowerCase() : '';
-    const cleanPhone = hasPhone ? phone.trim() : '';
+    const cleanPhone = hasPhone ? phone.trim() : ''; if (cleanPhone && !/^(9665\d{8}|8801\d{9})$/.test(phoneKey(cleanPhone))) { res.status(400).json({ error: 'Saudi (+9665...) অথবা Bangladesh (+8801...) মোবাইল নম্বর দিন।' }); return; }
 
     if (
       normalizedEmail &&
@@ -470,7 +470,7 @@ export function createApiApp(): express.Express {
       res.status(409).json({ error: 'An account with this Gmail already exists. Please use Sign In.' });
       return;
     }
-    if (cleanPhone && db.members.some((m) => m.phone === cleanPhone)) {
+    if (cleanPhone && db.members.some((m) => m.phone && phoneKey(m.phone) === phoneKey(cleanPhone))) {
       res.status(409).json({ error: 'An account with this phone number already exists' });
       return;
     }
@@ -517,7 +517,7 @@ export function createApiApp(): express.Express {
           ? monthlyTarget
           : db.settings.monthlyDepositAmount,
       totalSavings: 0,
-      status: 'pending' as const,
+      status: 'active' as const,
       role: 'member' as const,
       joinedAt: now.slice(0, 10),
       passwordHash: bcrypt.hashSync(password, 8),
@@ -526,7 +526,7 @@ export function createApiApp(): express.Express {
     await saveDbAsync(db);
 
     res.status(201).json({
-      pendingApproval: true,
+      pendingApproval: false, token: signToken(newMember.id, 'member'),
       member: sanitizeMember(newMember),
     });
   });
