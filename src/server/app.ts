@@ -96,7 +96,7 @@ function requireAdmin(
   next();
 }
 
-function requireMember(
+async function requireMember(
   req: express.Request,
   res: express.Response,
   next: express.NextFunction
@@ -111,8 +111,7 @@ function requireMember(
     res.status(403).json({ error: 'Forbidden: Member access required' });
     return;
   }
-  const db = loadDb();
-  const member = db.members.find((m) => m.id === payload.sub);
+  let db = loadDb(); let member = db.members.find((m) => m.id === payload.sub); if (!member) { await ensureDbReady(true).catch(() => {}); db = loadDb(); member = db.members.find((m) => m.id === payload.sub); }
   if (!member) {
     res.status(403).json({ error: 'Forbidden: Member account not found' });
     return;
