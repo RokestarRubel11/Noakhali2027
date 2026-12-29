@@ -1,4 +1,4 @@
-import type jsPDFType from 'jspdf';
+import type jsPDFType from 'jspdf'; import { closeReservedPdfWindow, deliverPdf, reportPdfError, reservePdfWindow } from './downloadPdf.ts';
 import type { AdminOverviewResponse, PaymentSubmission, SocietySettings } from '../types.ts';
 
 let pdfLibsPromise: Promise<[typeof import('jspdf'), typeof import('jspdf-autotable')]> | null = null;
@@ -6,7 +6,7 @@ let xlsxLibPromise: Promise<typeof import('xlsx')> | null = null;
 
 function loadPdfLibs() {
   if (!pdfLibsPromise) {
-    pdfLibsPromise = Promise.all([import('jspdf'), import('jspdf-autotable')]);
+    pdfLibsPromise = Promise.all([import('jspdf'), import('jspdf-autotable')]).catch((e) => { pdfLibsPromise = null; throw e; }); // a stale chunk after deploy must not poison every later PDF attempt
   }
   return pdfLibsPromise;
 }
@@ -28,7 +28,7 @@ function formatBdtAscii(amount: number): string {
 export async function downloadReceiptPdf(
   payment: PaymentSubmission,
   settings: SocietySettings
-): Promise<void> {
+): Promise<void> { const reserved = reservePdfWindow(); try {
   const [{ default: jsPDF }, { default: autoTable }] = await loadPdfLibs();
   const doc = new jsPDF({ unit: 'pt', format: 'a5' });
 
@@ -90,10 +90,10 @@ export async function downloadReceiptPdf(
     finalY + 26
   );
 
-  doc.save(`Receipt_${receiptNo}_${payment.memberId}.pdf`);
+  deliverPdf(doc, `Receipt_${receiptNo}_${payment.memberId}.pdf`, reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
 
-export async function exportSummaryPdf(data: AdminOverviewResponse): Promise<void> {
+export async function exportSummaryPdf(data: AdminOverviewResponse): Promise<void> { const reserved = reservePdfWindow(); try {
   const [{ default: jsPDF }, { default: autoTable }] = await loadPdfLibs();
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   doc.setFillColor(11, 31, 58);
@@ -128,10 +128,10 @@ export async function exportSummaryPdf(data: AdminOverviewResponse): Promise<voi
     ],
   });
 
-  doc.save(`HNS_Financial_Summary_${new Date().toISOString().slice(0, 10)}.pdf`);
+  deliverPdf(doc, `HNS_Financial_Summary_${new Date().toISOString().slice(0, 10)}.pdf`, reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
 
-export async function exportMembersPdf(data: AdminOverviewResponse): Promise<void> {
+export async function exportMembersPdf(data: AdminOverviewResponse): Promise<void> { const reserved = reservePdfWindow(); try {
   const [{ default: jsPDF }, { default: autoTable }] = await loadPdfLibs();
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   doc.setFillColor(11, 31, 58);
@@ -156,10 +156,10 @@ export async function exportMembersPdf(data: AdminOverviewResponse): Promise<voi
     ]),
   });
 
-  doc.save(`HNS_Member_Register_${new Date().toISOString().slice(0, 10)}.pdf`);
+  deliverPdf(doc, `HNS_Member_Register_${new Date().toISOString().slice(0, 10)}.pdf`, reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
 
-export async function exportPaymentsPdf(data: AdminOverviewResponse): Promise<void> {
+export async function exportPaymentsPdf(data: AdminOverviewResponse): Promise<void> { const reserved = reservePdfWindow(); try {
   const [{ default: jsPDF }, { default: autoTable }] = await loadPdfLibs();
   const doc = new jsPDF({ unit: 'pt', format: 'a4', orientation: 'landscape' });
   doc.setFillColor(11, 31, 58);
@@ -187,10 +187,10 @@ export async function exportPaymentsPdf(data: AdminOverviewResponse): Promise<vo
     ]),
   });
 
-  doc.save(`HNS_Payment_Audit_${new Date().toISOString().slice(0, 10)}.pdf`);
+  deliverPdf(doc, `HNS_Payment_Audit_${new Date().toISOString().slice(0, 10)}.pdf`, reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
 
-export async function exportLedgerPdf(data: AdminOverviewResponse): Promise<void> {
+export async function exportLedgerPdf(data: AdminOverviewResponse): Promise<void> { const reserved = reservePdfWindow(); try {
   const [{ default: jsPDF }, { default: autoTable }] = await loadPdfLibs();
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   doc.setFillColor(11, 31, 58);
@@ -214,13 +214,13 @@ export async function exportLedgerPdf(data: AdminOverviewResponse): Promise<void
     ]),
   });
 
-  doc.save(`HNS_Income_Expense_${new Date().toISOString().slice(0, 10)}.pdf`);
+  deliverPdf(doc, `HNS_Income_Expense_${new Date().toISOString().slice(0, 10)}.pdf`, reserved); } catch (error) { closeReservedPdfWindow(reserved); reportPdfError(error); }
 }
 
 export async function exportExcelWorkbook(
   scope: 'summary' | 'members' | 'payments' | 'ledger',
   data: AdminOverviewResponse
-): Promise<void> {
+): Promise<void> { const reserved = reservePdfWindow(); try {
   const XLSX = await loadXlsxLib();
   const wb = XLSX.utils.book_new();
 
