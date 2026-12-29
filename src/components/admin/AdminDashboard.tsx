@@ -86,7 +86,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
   );
 
   // Member add modal
-  const [showAddMember, setShowAddMember] = useState(false);
+  const [showAddMember, setShowAddMember] = useState(false); const [deleteTarget, setDeleteTarget] = useState<MemberPublic | null>(null);
   const [mName, setMName] = useState('');
   const [mEmail, setMEmail] = useState('');
   const [mPhone, setMPhone] = useState('');
@@ -227,7 +227,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
     }
   };
 
-  const handleDeleteMember = async (m: MemberPublic) => { const ok = window.confirm(lang === 'bn' ? `আপনি কি নিশ্চিত? ${m.name || m.memberId} (${m.memberId}) সদস্যকে ডিলেট করবেন? এই কাজ ফেরত নেওয়া যাবে না।` : `Are you sure you want to delete ${m.name || m.memberId} (${m.memberId})? This cannot be undone.`); if (!ok) return; try { await apiRequest(`/api/admin/members/${m.id}`, { method: 'DELETE', token: getAdminToken() }); await loadData(); showToast(lang === 'bn' ? 'সদস্য ডিলেট হয়েছে' : 'Member deleted'); } catch (err) { showToast(err instanceof Error ? err.message : 'Error', true); } }; const handleRegistrationDecision = async (
+  const handleDeleteMember = async (m: MemberPublic) => { const ok = true; void (lang === 'bn' ? `আপনি কি নিশ্চিত? ${m.name || m.memberId} (${m.memberId}) সদস্যকে ডিলেট করবেন? এই কাজ ফেরত নেওয়া যাবে না।` : `Are you sure you want to delete ${m.name || m.memberId} (${m.memberId})? This cannot be undone.`); if (!ok) return; try { await apiRequest(`/api/admin/members/${m.id}`, { method: 'DELETE', token: getAdminToken() }); await loadData(); showToast(lang === 'bn' ? 'সদস্য ডিলেট হয়েছে' : 'Member deleted'); } catch (err) { showToast(err instanceof Error ? err.message : 'Error', true); } }; const handleRegistrationDecision = async (
     m: MemberPublic,
     registrationStatus: 'approved' | 'rejected'
   ) => {
@@ -1267,7 +1267,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                               </div>
                             )}
 
-                            <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> <button type="button" onClick={() => handleDeleteMember(m)} className="min-h-[48px] px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-extrabold cursor-pointer whitespace-nowrap shadow-sm">🗑 ডিলেট</button> {m.status !== 'pending' && (
+                            <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> <button type="button" onClick={() => setDeleteTarget(m)} className="min-h-[48px] px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-extrabold cursor-pointer whitespace-nowrap shadow-sm">🗑 ডিলেট</button> {m.status !== 'pending' && (
                               <button
                                 type="button"
                                 onClick={() => handleToggleMemberStatus(m)}
@@ -1393,7 +1393,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
                                         {t('rejectRegistrationBtn')}
                                       </button>
                                     )}
-                                    <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> <button type="button" onClick={() => handleDeleteMember(m)} className="min-h-[48px] px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-extrabold cursor-pointer whitespace-nowrap shadow-sm">🗑 ডিলেট</button> {m.status !== 'pending' && (
+                                    <button type="button" onClick={() => downloadMemberFormPdf(m)} className="min-h-[42px] px-3 py-2 rounded-xl bg-[#0B3B8E] hover:bg-[#082E70] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap">ফরম PDF ডাউনলোড</button> <button type="button" onClick={() => setDeleteTarget(m)} className="min-h-[48px] px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white text-base font-extrabold cursor-pointer whitespace-nowrap shadow-sm">🗑 ডিলেট</button> {m.status !== 'pending' && (
                                       <button
                                         type="button"
                                         onClick={() => handleToggleMemberStatus(m)}
@@ -1893,7 +1893,7 @@ export function AdminDashboard({ onLogout }: { onLogout: () => void }) {
         </div>
       )}
 
-      {/* Add Member Modal */}
+      {deleteTarget && (<div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"><div className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl"><div className="text-5xl">🗑️</div><h3 className="mt-3 text-2xl font-extrabold text-red-600">{lang === 'bn' ? 'সদস্য ডিলেট করবেন?' : 'Delete member?'}</h3><p className="mt-3 text-lg font-semibold text-slate-700">{deleteTarget.name} ({deleteTarget.memberId})</p><p className="mt-2 text-base text-slate-500">{lang === 'bn' ? 'আপনি কি নিশ্চিত? এই কাজ ফেরত নেওয়া যাবে না।' : 'Are you sure? This cannot be undone.'}</p><div className="mt-6 grid grid-cols-2 gap-3"><button onClick={() => setDeleteTarget(null)} className="min-h-[56px] rounded-2xl bg-slate-100 text-lg font-extrabold text-slate-700">{lang === 'bn' ? 'বাতিল' : 'Cancel'}</button><button onClick={() => { const target = deleteTarget; setDeleteTarget(null); handleDeleteMember(target); }} className="min-h-[56px] rounded-2xl bg-red-600 text-lg font-extrabold text-white">{lang === 'bn' ? 'হ্যাঁ, ডিলেট' : 'Yes, delete'}</button></div></div></div>)} {/* Add Member Modal */}
       {showAddMember && (
         <div className="fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4 overflow-y-auto">
           <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 sm:p-6 border border-slate-200 shadow-xl">
