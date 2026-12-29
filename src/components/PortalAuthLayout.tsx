@@ -25,7 +25,7 @@ interface PortalAuthLayoutProps {
   onBack?: () => void;
   onRegisterClick?: () => void;
   onBackToLogin?: () => void;
-  customContent?: React.ReactNode;
+  customContent?: React.ReactNode; extraFields?: React.ReactNode;
   identifier: string;
   onIdentifierChange: (val: string) => void;
   password: string;
@@ -47,7 +47,7 @@ export function PortalAuthLayout({
   onBack,
   onRegisterClick,
   onBackToLogin,
-  customContent,
+  customContent, extraFields,
   identifier,
   onIdentifierChange,
   password,
@@ -234,7 +234,7 @@ export function PortalAuthLayout({
                   </div>
                 )}
 
-                {error && (
+                {extraFields}{error && (
                   <div className="mb-4 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs sm:text-sm font-semibold text-red-700">
                     {error}
                   </div>
