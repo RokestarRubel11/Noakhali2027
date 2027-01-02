@@ -16,9 +16,29 @@
     <meta name="google-site-verification" content="92ps4gNo4EQnXERukOAlVEKNhAm2GU6pyxn_O-GYEcg"  />
     <meta name="google-site-verification" content="VorsG4TZPCZdbp8TVynn0gA9qZzb0wA6zBEIPJnO9eU" />
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
+      <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0B7A3E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="হ্যালো নোয়াখালী" />
+</head>
   <body class="bg-[#EAF3FF] text-[#061E54] antialiased selection:bg-[#FFD426] selection:text-[#041E5C]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+      <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const btn = document.createElement('button');
+        btn.textContent = '📲 অ্যাপ ইনস্টল করুন';
+        btn.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:9999;background:#0B7A3E;color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3);cursor:pointer';
+        btn.onclick = async () => { btn.remove(); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; };
+        document.body.appendChild(btn);
+      });
+    </script>
+</body>
 </html>
